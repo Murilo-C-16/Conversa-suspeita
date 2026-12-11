@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversa Suspeita</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 30px 15px;
+}
+
+h1 {
+    text-align: center;
+    color: #00ff99;
+}
+
+.chat {
+    max-width: 500px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.personagem1 {
+    background: #252525;
+    align-self: flex-start;
+    border-left: 4px solid #00ff99;
+}
+
+.personagem2 {
+    background: #302044;
+    align-self: flex-end;
+    border-right: 4px solid #b66aff;
+    text-align: right;
+}
+
+.nome {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>💀 Conversa Suspeita</h1>
+
+<div class="chat" id="chat"></div>
+
+<script>
+
+// TROQUE OS NOMES E AS FALAS AQUI
+
+const conversa = [
+    { personagem: 1, nome: "Henrique", fala: "PARA HEITOR!" },
+    { personagem: 2, nome: "Dudu", fala: "Por favor papai, me desbloqueia papai" },
+
+    { personagem: 1, nome: "Henrique", fala: "Ja falei que nao vou te desbloquear no polybuz" },
+    { personagem: 2, nome: "Dudu", fala: "Desculpa papai, eu prometo que nao vou mais dar pra 5 de uma vez😭 *penso: Mas se bem que eu gostei🤭" },
+
+    { personagem: 1, nome: "Henrique", fala: "Minha dudinha, para de me olhar desse jeitinho guloso" },
+    { personagem: 2, nome: "Dudu", fala: "POR FAVOORRRRR! Voce até falou minha. Ja admitiu" },
+
+    { personagem: 1, nome: "Henrique", fala: "Humm. Eu vou te desbloquear, mas nao que eu me importe! Hum🫣🤭" },
+    { personagem: 2, nome: "Dudu", fala: "Henrique! Eu sei que vc é só uma tsundere e nao quer admitir.." },
+
+    { personagem: 1, nome: "Henrique", fala: "Huuuummmmmm *Viro o rostinho pro lado" },
+    { personagem: 2, nome: "Dudu", fala: "Shhhh *passo de leve a mao na sua boca. *Começamos a nos beijar " }
+];
+
+// NÃO PRECISA MEXER DAQUI PRA BAIXO
+
+const chat = document.getElementById("chat");
+
+conversa.forEach(msg => {
+    const div = document.createElement("div");
+
+    div.className = "message " +
+        (msg.personagem === 1 ? "personagem1" : "personagem2");
+
+    const nome = document.createElement("div");
+    nome.className = "nome";
+    nome.textContent = msg.nome;
+
+    const fala = document.createElement("div");
+    fala.textContent = msg.fala;
+
+    div.appendChild(nome);
+    div.appendChild(fala);
+
+    chat.appendChild(div);
+});
+
+</script>
+
+</body>
+</html>
